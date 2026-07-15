@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Auntie Efua's Kitchen — Home-Style Ghanaian Food, Delivered</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --charcoal:#1F1B16;
+    --charcoal-2:#2A251E;
+    --cream:#FBF4E6;
+    --jollof:#C1440E;
+    --gold:#E8A33D;
+    --leaf:#3A5A34;
+    --line: rgba(251,244,230,0.14);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--charcoal);
+    color:var(--cream);
+    font-family:'Work Sans', sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+  }
+  .mono{font-family:'JetBrains Mono', monospace;}
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+  .wrap{max-width:1080px; margin:0 auto; padding:0 24px;}
+
+  /* NAV */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(31,27,22,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  nav{display:flex; align-items:center; justify-content:space-between; padding:16px 24px;}
+  .brand{font-family:'Fraunces',serif; font-size:1.15rem; font-weight:700; color:var(--cream);}
+  .brand span{color:var(--gold);}
+  .nav-links{display:flex; gap:28px; font-size:0.92rem;}
+  .nav-links a{opacity:0.85; transition:opacity 0.2s;}
+  .nav-links a:hover{opacity:1; color:var(--gold);}
+  .nav-cta{
+    background:var(--jollof); color:var(--cream); padding:9px 18px;
+    border-radius:3px; font-size:0.85rem; font-weight:600;
+    white-space:nowrap;
+  }
+  @media(max-width:640px){ .nav-links{display:none;} }
+
+  /* HERO */
+  .hero{
+    padding:64px 24px 56px;
+    position:relative;
+    overflow:hidden;
+    background:
+      radial-gradient(circle at 85% 10%, rgba(232,163,61,0.14), transparent 45%),
+      var(--charcoal);
+  }
+  .hero-grid{
+    display:grid; grid-template-columns:1.1fr 0.9fr; gap:48px; align-items:center;
+    max-width:1080px; margin:0 auto;
+  }
+  @media(max-width:800px){ .hero-grid{grid-template-columns:1fr;} }
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace; font-size:0.78rem; letter-spacing:0.14em;
+    text-transform:uppercase; color:var(--gold); margin-bottom:18px; display:block;
+  }
+  .hero h1{
+    font-size:clamp(2.1rem, 5vw, 3.2rem); line-height:1.08; margin-bottom:20px;
+  }
+  .hero h1 em{ font-style:italic; color:var(--jollof); }
+  .hero p{ font-size:1.05rem; opacity:0.82; max-width:44ch; margin-bottom:28px; }
+  .btn-row{ display:flex; gap:14px; flex-wrap:wrap; }
+  .btn{
+    padding:13px 24px; border-radius:3px; font-size:0.92rem; font-weight:600;
+    display:inline-block; transition:transform 0.15s ease, opacity 0.15s ease;
+  }
+  .btn-primary{ background:var(--jollof); color:var(--cream); }
+  .btn-secondary{ border:1px solid var(--line); color:var(--cream); }
+  .btn:hover{ transform:translateY(-1px); opacity:0.92; }
+
+  /* CHALKBOARD MENU CARD - signature element */
+  .board{
+    background:var(--charcoal-2);
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:26px 24px;
+    position:relative;
+  }
+  .board::before{
+    content:"TODAY'S BOARD";
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.7rem; letter-spacing:0.16em;
+    color:var(--gold); opacity:0.8;
+    display:block; margin-bottom:16px;
+  }
+  .board-row{
+    display:flex; justify-content:space-between; align-items:baseline;
+    padding:10px 0; border-bottom:1px dashed var(--line);
+    font-size:0.95rem;
+  }
+  .board-row:last-child{ border-bottom:none; }
+  .board-row .price{ font-family:'JetBrains Mono',monospace; color:var(--gold); }
+
+  /* SECTION LABELS */
+  .section{ padding:72px 24px; }
+  .section-head{ margin-bottom:40px; max-width:60ch; }
+  .section-tag{
+    font-family:'JetBrains Mono',monospace; font-size:0.75rem; letter-spacing:0.14em;
+    text-transform:uppercase; color:var(--leaf); background:rgba(58,90,52,0.25);
+    padding:5px 10px; border-radius:3px; display:inline-block; margin-bottom:14px;
+  }
+  .section-head h2{ font-size:clamp(1.7rem,3.4vw,2.3rem); }
+  .section-head p{ opacity:0.78; margin-top:10px; }
+
+  /* ABOUT */
+  .about{ background:var(--charcoal-2); }
+  .about-grid{ display:grid; grid-template-columns:0.9fr 1.1fr; gap:48px; align-items:center; }
+  @media(max-width:800px){ .about-grid{grid-template-columns:1fr;} }
+  .about-photo{
+    aspect-ratio:4/5; border-radius:6px; overflow:hidden; background:var(--charcoal);
+  }
+  .about-photo img{ width:100%; height:100%; object-fit:cover; }
+  .about-text p{ opacity:0.85; margin-bottom:16px; }
+  .about-text p:first-of-type{ font-size:1.1rem; color:var(--cream); }
+
+  /* FULL MENU */
+  .menu-cats{ display:grid; grid-template-columns:1fr 1fr; gap:32px; }
+  @media(max-width:700px){ .menu-cats{grid-template-columns:1fr;} }
+  .menu-cat h3{
+    font-size:1.05rem; color:var(--gold); margin-bottom:14px;
+    padding-bottom:8px; border-bottom:1px solid var(--line);
+  }
+  .menu-item{
+    display:flex; justify-content:space-between; gap:12px;
+    padding:11px 0; border-bottom:1px solid var(--line); font-size:0.94rem;
+  }
+  .menu-item span:last-child{ font-family:'JetBrains Mono',monospace; opacity:0.9; white-space:nowrap; }
+
+  /* GALLERY */
+  .gallery-grid{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:14px;
+  }
+  @media(max-width:700px){ .gallery-grid{grid-template-columns:repeat(2,1fr);} }
+  .gallery-grid img{
+    width:100%; height:220px; object-fit:cover; border-radius:5px;
+  }
+
+  /* TESTIMONIAL */
+  .testimonial{ background:var(--charcoal-2); }
+  .testi-card{
+    max-width:640px; margin:0 auto; text-align:center;
+  }
+  .testi-card p{
+    font-family:'Fraunces',serif; font-size:1.3rem; font-style:italic; opacity:0.92; margin-bottom:16px;
+  }
+  .testi-card span{ font-family:'JetBrains Mono',monospace; font-size:0.82rem; color:var(--gold); }
+
+  /* ORDER / CONTACT */
+  .order{
+    text-align:center; padding:80px 24px;
+    background: linear-gradient(180deg, var(--charcoal) 0%, var(--charcoal-2) 100%);
+  }
+  .order h2{ font-size:clamp(1.8rem,4vw,2.5rem); margin-bottom:14px; }
+  .order p{ opacity:0.78; max-width:46ch; margin:0 auto 30px; }
+
+  footer{
+    border-top:1px solid var(--line); padding:32px 24px; text-align:center;
+    font-size:0.82rem; opacity:0.6;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <div class="brand">Auntie Efua's <span>Kitchen</span></div>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#menu">Menu</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#order">Order</a>
+    </div>
+    <a href="https://wa.me/233000000000" class="nav-cta">Order on WhatsApp</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-grid">
+    <div>
+      <span class="eyebrow">Home-style Ghanaian food · Accra delivery</span>
+      <h1>Real chop, made <em>the way</em> Auntie taught us.</h1>
+      <p>No shortcuts, no frozen stew. Just jollof, waakye, and banku cooked fresh every morning and delivered hot around Accra.</p>
+      <div class="btn-row">
+        <a href="https://wa.me/233000000000" class="btn btn-primary">Order on WhatsApp</a>
+        <a href="#menu" class="btn btn-secondary">See full menu</a>
+      </div>
+    </div>
+    <div class="board">
+      <div class="board-row"><span>Jollof Rice + Chicken</span><span class="price">₵35</span></div>
+      <div class="board-row"><span>Waakye Special</span><span class="price">₵40</span></div>
+      <div class="board-row"><span>Banku &amp; Grilled Tilapia</span><span class="price">₵45</span></div>
+      <div class="board-row"><span>Kelewele (side)</span><span class="price">₵15</span></div>
+      <div class="board-row"><span>Palm Nut Soup + Fufu</span><span class="price">₵38</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap about-grid">
+    <div class="about-photo">
+      <img src="https://images.unsplash.com/photo-1604329760661-e71dc83f8f26?w=600&q=80" alt="Auntie Efua cooking">
+    </div>
+    <div class="about-text">
+      <span class="section-tag">Our story</span>
+      <p>Auntie Efua has been cooking for the neighbourhood for over 20 years — first from a small kiosk near Trasacco, now from a proper kitchen with a delivery team.</p>
+      <p>Everything is made the same day it's sold. The jollof simmers for hours, the palm nut soup is pounded fresh, and the fish is grilled to order — never sitting under a heat lamp.</p>
+      <p>We deliver across Accra, and cater for offices, birthdays, and small events on request.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="menu">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-tag">Full menu</span>
+      <h2>Everything on the board</h2>
+      <p>Prices include a takeaway pack. Delivery fee depends on your area.</p>
+    </div>
+    <div class="menu-cats">
+      <div class="menu-cat">
+        <h3>Rice &amp; Grains</h3>
+        <div class="menu-item"><span>Jollof Rice + Chicken</span><span>₵35</span></div>
+        <div class="menu-item"><span>Jollof Rice + Beef</span><span>₵38</span></div>
+        <div class="menu-item"><span>Fried Rice + Chicken</span><span>₵35</span></div>
+        <div class="menu-item"><span>Waakye Special</span><span>₵40</span></div>
+      </div>
+      <div class="menu-cat">
+        <h3>Soups &amp; Swallow</h3>
+        <div class="menu-item"><span>Banku + Grilled Tilapia</span><span>₵45</span></div>
+        <div class="menu-item"><span>Palm Nut Soup + Fufu</span><span>₵38</span></div>
+        <div class="menu-item"><span>Light Soup + Fufu</span><span>₵36</span></div>
+        <div class="menu-item"><span>Groundnut Soup + Banku</span><span>₵38</span></div>
+      </div>
+      <div class="menu-cat">
+        <h3>Sides</h3>
+        <div class="menu-item"><span>Kelewele</span><span>₵15</span></div>
+        <div class="menu-item"><span>Fried Plantain</span><span>₵12</span></div>
+        <div class="menu-item"><span>Coleslaw</span><span>₵10</span></div>
+      </div>
+      <div class="menu-cat">
+        <h3>Drinks</h3>
+        <div class="menu-item"><span>Sobolo (bissap)</span><span>₵10</span></div>
+        <div class="menu-item"><span>Asaana</span><span>₵10</span></div>
+        <div class="menu-item"><span>Bottled Water</span><span>₵5</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="gallery">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-tag">Gallery</span>
+      <h2>From our kitchen</h2>
+    </div>
+    <div class="gallery-grid">
+      <img src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?w=500&q=80" alt="Jollof rice plate">
+      <img src="https://images.unsplash.com/photo-1596797038530-2c107229654b?w=500&q=80" alt="Grilled tilapia">
+      <img src="https://images.unsplash.com/photo-1626200419199-391ae4be7a41?w=500&q=80" alt="Fried plantain">
+    </div>
+  </div>
+</section>
+
+<section class="section testimonial">
+  <div class="wrap testi-card">
+    <p>"Best waakye in Accra, hands down. I order every Friday for the whole office."</p>
+    <span>— Kwabena O., East Legon</span>
+  </div>
+</section>
+
+<section class="order" id="order">
+  <div class="wrap">
+    <h2>Hungry already?</h2>
+    <p>Message us your order and delivery address — we'll confirm the time and get it to you hot.</p>
+    <a href="https://wa.me/233000000000" class="btn btn-primary">Order on WhatsApp</a>
+  </div>
+</section>
+
+<footer>
+  Auntie Efua's Kitchen · Accra, Ghana · Open daily 10am – 8pm
+</footer>
+
+</body>
+</html>
